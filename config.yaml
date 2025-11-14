@@ -1,0 +1,35 @@
+data:
+  brain_dir: ./brain_Dataset_matched
+  modalities: [ct, mr]
+  target_size: [96,96,96]
+  splits: ["test"]
+training:
+  batch_size: 2
+  num_workers: 4
+  device: cuda
+
+stage1:
+  lr: 3e-4
+  weight_decay: 1e-5
+  epochs: 10
+  ckpt_dir: ./checkpoints/stage1
+  base_ch: 16
+  max_disp: 1.0
+  ncc_win: 9
+  lambda_smooth: 0.1
+
+stage2:
+  lr: 5e-5
+  weight_decay: 1e-6
+  epochs: 10              # Train longer
+  # ckpt_dir: ./checkpoints/stage2
+  ncc_win: 9
+  vp_clip: 0.3
+  pinn_mu: 0.5
+  pinn_lambda: 0.5
+  lambda_sim:    2.0
+  lambda_smooth: 0.01
+  lambda_vp:     0.01
+  lambda_pinn:   0.01
+  lambda_dice:   0.05
+  ckpt_dir: "./checkpoints"
